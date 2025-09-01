@@ -1,17 +1,18 @@
+---
 - name: Deploy THP systemd service
-  template:
+  ansible.builtin.template:
     src: enable-transparent-huge-pages.service.j2
     dest: /etc/systemd/system/enable-transparent-huge-pages.service
   notify: Reload systemd
 
 - name: Enable THP service
-  systemd:
+  ansible.builtin.systemd:
     name: enable-transparent-huge-pages
     enabled: true
     state: started
 
 - name: Deploy readahead service
-  template:
+  ansible.builtin.template:
     src: readahead.service.j2
     dest: /etc/systemd/system/readahead.service
   notify: Reload systemd
@@ -19,22 +20,21 @@
   tags: [readahead]
 
 - name: Enable readahead service
-  systemd:
+  ansible.builtin.systemd:
     name: readahead.service
     enabled: true
-    state: started 
+    state: started
   when: raid_readahead | default(false)
-  tags: [readaheadp]
-
+  tags: [readahead]
 
 - name: Ensure systemd drop-in directory exists
-  file:
+  ansible.builtin.file:
     path: /etc/systemd/system/mongod@.service.d
     state: directory
     mode: '0755'
 
 - name: Set production ulimits for mongod instances
-  copy:
+  ansible.builtin.copy:
     dest: /etc/systemd/system/mongod@.service.d/override.conf
     content: |
       [Service]

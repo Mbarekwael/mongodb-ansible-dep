@@ -36,13 +36,7 @@
     state: directory
 
 
-#- name: Mount RAID to /mnt/data
-#  ansible.posix.mount:
-#    path: /mnt/data
-#    src: "UUID={{ md0_uuid.stdout }}"
-#    fstype: xfs
-#    opts: noatime,nobarrier
-#    state: mounted
+
 
 - name: Persist mount in /etc/fstab
   lineinfile:
